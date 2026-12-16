@@ -92,7 +92,7 @@
         <a href="#features" data-i18n="navFeat">Ventajas</a>
         <a href="#pricing" data-i18n="navPro">Pro</a>
         <a href="#download" data-i18n="navDl">Descargas</a>
-        <button id="langBtn" class="lang-switch" type="button">EN</button>
+        <select id="langSel" class="lang-switch" aria-label="Language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option></select>
       </nav>
     </header>
     <section class="hero">
@@ -167,33 +167,32 @@
       { id: "win", title: "🪟 Windows 10 / 11", ext: ".exe", file: "Torrencicos.Setup.1.0.0.exe", mb: "123 MB", cmd: "64-bit Installer" },
       { id: "mac", title: "🍎 macOS", ext: ".zip", file: "Torrencicos-1.0.0-mac.zip", mb: "124 MB", cmd: "Unzip & move to Applications" }
     ];
-    let lang = (navigator.language || "").startsWith("es") ? "es" : "en";
-    const T = {
-      en: { navFeat: "Features", navPro: "Pro", navDl: "Downloads", heroTitle: "Your local video library, <span>always ready</span>", heroSub: "Catalog your videos, fetch posters instantly and play them in VLC or MPV.", heroPro: "✨ Pro License — €2.99", f1T: "🗂️ Fast organization", f1D: "Filter by year, genre or status with automatic posters.", f2T: "🎥 Direct playback", f2D: "Open any video in VLC, MPV or your native player.", f3T: "💾 .zip backup", f3D: "Export or restore your collection across devices.", prT: "One-time payment, no subscriptions", freeT: "Free Edition", freeS: "forever", fr1: "✅ Up to 5 saved titles", fr2: "✅ Automatic posters & metadata", fr3: "✅ Languages: EN, ES, FR, IT & PT", fr4: "✅ Linux, Windows & macOS", frB: "Go to downloads", proT: "Pro Edition ✨", proS: "one-time • 1 device", pr1: "✅ Unlimited titles in your library", pr2: "✅ Export & import (.zip)", pr3: "✅ Default favorite player", pr4: "✅ Portable license across devices", proB: "Get Pro Key — €2.99", dlT: "Official Downloads (v1.0.0)", winTip: "<strong>Windows (SmartScreen):</strong> Click <em>More info</em> then <em>Run anyway</em>.", macTip: "<strong>macOS (Gatekeeper):</strong> Right-click the app and choose <em>Open</em> on first launch.", payBy: "Payments handled by", dlWord: "Download" }
-    };
+    const navL = (navigator.language || "en").slice(0, 2).toLowerCase();
+    let lang = ["es", "en", "fr", "it", "pt"].includes(navL) ? navL : "en";
     const ES = {};
     document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] = el.innerHTML);
+    ES.dlWord = "Descargar"; ES.osDet = "Sistema detectado: "; ES.osMulti = "Multiplataforma (Linux, Windows y macOS)"; ES.osBtn = "⬇️ Descargar para tu sistema";
 
     function render() {
+      const D = lang === "es" ? ES : T[lang];
       document.documentElement.lang = lang;
-      document.getElementById("langBtn").textContent = lang === "es" ? "EN" : "ES";
-      document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = lang === "es" ? ES[el.dataset.i18n] : T.en[el.dataset.i18n]);
-      const dlWord = lang === "es" ? "Descargar" : "Download";
-      document.getElementById("dlGrid").innerHTML = FILES.map(f => `<div id="box-${f.id}" class="dl-box"><h4>${f.title} <span class="badge">${f.ext}</span></h4><a href="${BASE}${f.file}" class="btn btn-secondary">${dlWord} ${f.ext} (${f.mb})</a><code>${f.cmd}</code></div>`).join("");
+      document.getElementById("langSel").value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (D[el.dataset.i18n]) el.innerHTML = D[el.dataset.i18n]; });
+      document.getElementById("dlGrid").innerHTML = FILES.map(f => `<div id="box-${f.id}" class="dl-box"><h4>${f.title} <span class="badge">${f.ext}</span></h4><a href="${BASE}${f.file}" class="btn btn-secondary">${D.dlWord} ${f.ext} (${f.mb})</a><code>${f.cmd}</code></div>`).join("");
       const ua = navigator.userAgent || "";
-      let m = { id: "", lbl: lang === "es" ? "Multiplataforma (Linux, Windows y macOS)" : "Cross-platform (Linux, Windows & macOS)", btn: lang === "es" ? "⬇️ Descargar para tu sistema" : "⬇️ Download for your OS", href: "#download" };
-      if (/Win/i.test(ua)) m = { id: "win", lbl: "Windows (64-bit)", btn: `🪟 ${dlWord} (.exe)`, href: BASE + "Torrencicos.Setup.1.0.0.exe" };
-      else if (/Mac/i.test(ua)) m = { id: "mac", lbl: "macOS", btn: `🍎 ${dlWord} (.zip)`, href: BASE + "Torrencicos-1.0.0-mac.zip" };
-      else if (/Fedora|Red Hat|CentOS|SUSE/i.test(ua)) m = { id: "rpm", lbl: "Linux (Fedora / RPM)", btn: `🐧 ${dlWord} (.rpm)`, href: BASE + "torrencicos-1.0.0.x86_64.rpm" };
-      else if (/Ubuntu|Debian|Mint|Pop!_OS/i.test(ua)) m = { id: "deb", lbl: "Linux (Ubuntu / Debian)", btn: `🐧 ${dlWord} (.deb)`, href: BASE + "torrencicos_1.0.0_amd64.deb" };
-      document.getElementById("os-detect").textContent = (lang === "es" ? "Sistema detectado: " : "Detected OS: ") + m.lbl;
+      let m = { id: "", lbl: D.osMulti, btn: D.osBtn, href: "#download" };
+      if (/Win/i.test(ua)) m = { id: "win", lbl: "Windows (64-bit)", btn: `🪟 ${D.dlWord} (.exe)`, href: BASE + "Torrencicos.Setup.1.0.0.exe" };
+      else if (/Mac/i.test(ua)) m = { id: "mac", lbl: "macOS", btn: `🍎 ${D.dlWord} (.zip)`, href: BASE + "Torrencicos-1.0.0-mac.zip" };
+      else if (/Fedora|Red Hat|CentOS|SUSE/i.test(ua)) m = { id: "rpm", lbl: "Linux (Fedora / RPM)", btn: `🐧 ${D.dlWord} (.rpm)`, href: BASE + "torrencicos-1.0.0.x86_64.rpm" };
+      else if (/Ubuntu|Debian|Mint|Pop!_OS/i.test(ua)) m = { id: "deb", lbl: "Linux (Ubuntu / Debian)", btn: `🐧 ${D.dlWord} (.deb)`, href: BASE + "torrencicos_1.0.0_amd64.deb" };
+      document.getElementById("os-detect").textContent = D.osDet + m.lbl;
       const heroDl = document.getElementById("hero-dl");
       heroDl.textContent = m.btn; heroDl.href = m.href;
       if (m.id) document.getElementById("box-" + m.id).style.borderColor = "#22c55e";
     }
     document.getElementById("hero-pro").href = POLAR;
     document.getElementById("pro-btn").href = POLAR;
-    document.getElementById("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; render(); };
+    document.getElementById("langSel").onchange = (e) => { lang = e.target.value; render(); };
     render();
   </script>
 </body>
