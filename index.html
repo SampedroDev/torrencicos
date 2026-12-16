@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Torrencicos — Organizador y Reproductor Multimedia Local</title>
+  <meta name="description" content="Cataloga tus archivos de vídeo, descarga fichas y carátulas al momento y reprodúcelos en VLC, MPV o tu visor nativo en Linux, Windows y macOS.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta property="og:title" content="Torrencicos — Organizador y Reproductor Multimedia Local">
+  <meta property="og:description" content="Tu videoteca local, siempre a punto. Disponible para Linux, Windows y macOS.">
+  <meta property="og:image" content="https://github.io">
+  <meta property="og:type" content="website">
   <style>
     :root {
       --bg: #0b0b12;
@@ -27,11 +33,20 @@
     .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 24px 0; border-bottom: 1px solid var(--border);
+      padding: 22px 0; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
     }
     .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 28px; height: 28px; border-radius: 7px; }
     .badge { font-size: 0.72rem; background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.4); padding: 2px 8px; border-radius: 999px; }
-    .hero { text-align: center; padding: 68px 0 48px; }
+    .nav-wrap { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; }
+    .nav-wrap a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .nav-wrap a:hover { color: var(--text); }
+    .lang-switch {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-switch:hover { border-color: var(--accent); }
+    .hero { text-align: center; padding: 60px 0 36px; }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
     .hero h1 span { background: linear-gradient(135deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin: 0 auto 30px; }
@@ -45,7 +60,10 @@
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 24px rgba(99,102,241,0.28); }
     .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background: var(--card-hover); border-color: #3b3b5c; }
-    .btn-recommended { border-color: var(--green) !important; box-shadow: 0 0 18px rgba(34,197,94,0.18); }
+    .preview-wrap { margin: 28px auto 12px; max-width: 880px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.55); background: #0f0f1a; }
+    .preview-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #141422; border-bottom: 1px solid var(--border); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .preview-wrap img { display: block; width: 100%; height: auto; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 36px 0 64px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
     .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
@@ -60,6 +78,8 @@
     .dl-box { background: #0f0f1a; border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
     .dl-box h4 { font-size: 1rem; display: flex; align-items: center; justify-content: space-between; }
     .dl-box code { display: block; background: #08080f; border: 1px solid #1e1e30; padding: 7px 10px; border-radius: 6px; font-size: 0.78rem; color: #a5b4fc; overflow-x: auto; }
+    .first-run { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.25); font-size: 0.86rem; color: #cbd5e1; display: grid; gap: 8px; }
+    .first-run strong { color: #e2e8f0; }
     footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
     footer a { color: #a5b4fc; text-decoration: none; }
   </style>
@@ -67,156 +87,114 @@
 <body>
   <div class="container">
     <header>
-      <div class="logo">🎬 Torrencicos <span class="badge">v1.0.0</span></div>
-      <nav style="display:flex;gap:18px;font-size:0.9rem;">
-        <a href="#features" style="color:var(--muted);text-decoration:none;">Ventajas</a>
-        <a href="#pricing" style="color:var(--muted);text-decoration:none;">Pro</a>
-        <a href="#download" style="color:var(--muted);text-decoration:none;">Descargas</a>
+      <div class="logo"><img src="icon.png" alt="Logo"> Torrencicos <span class="badge">v1.0.0</span></div>
+      <nav class="nav-wrap">
+        <a href="#features" data-i18n="navFeat">Ventajas</a>
+        <a href="#pricing" data-i18n="navPro">Pro</a>
+        <a href="#download" data-i18n="navDl">Descargas</a>
+        <button id="langBtn" class="lang-switch" type="button">EN</button>
       </nav>
     </header>
-
     <section class="hero">
       <div id="os-detect" class="os-pill">Detectando sistema operativo...</div>
-      <h1>Tu videoteca local, <span>siempre a punto</span></h1>
-      <p>Cataloga tus archivos de vídeo, descarga fichas y carátulas al momento y reprodúcelos en VLC, MPV o tu visor nativo en Linux, Windows y macOS.</p>
+      <h1 data-i18n="heroTitle">Tu videoteca local, <span>siempre a punto</span></h1>
+      <p data-i18n="heroSub">Cataloga tus vídeos, descarga fichas al instante y reprodúcelos en VLC o MPV.</p>
       <div class="cta-group">
         <a id="hero-dl" href="#download" class="btn btn-primary">⬇️ Descargar gratis</a>
-        <a href="https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H" target="_blank" class="btn btn-secondary">✨ Licencia Pro — 2,99 €</a>
+        <a id="hero-pro" href="#" target="_blank" class="btn btn-secondary" data-i18n="heroPro">✨ Licencia Pro — 2,99 €</a>
+      </div>
+      <div id="previewBox" class="preview-wrap" style="display:none;">
+        <div class="preview-bar"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#22c55e"></span></div>
+        <img src="screenshot.png" alt="Torrencicos UI" onload="document.getElementById('previewBox').style.display='block'">
       </div>
     </section>
-
     <section id="features" class="grid-3">
-      <div class="card">
-        <h3>🗂️ Organización rápida</h3>
-        <p>Filtra tu colección por año, género o estado con carátulas y sinopsis automáticas.</p>
-      </div>
-      <div class="card">
-        <h3>🎥 Reproducción directa</h3>
-        <p>Envía cualquier título a VLC, MPV o al reproductor del sistema con un clic.</p>
-      </div>
-      <div class="card">
-        <h3>💾 Respaldo en .zip</h3>
-        <p>Guarda o restaura toda tu biblioteca en un archivo portable entre equipos.</p>
-      </div>
+      <div class="card"><h3 data-i18n="f1T">🗂️ Organización rápida</h3><p data-i18n="f1D">Filtra por año, género o estado con carátulas automáticas.</p></div>
+      <div class="card"><h3 data-i18n="f2T">🎥 Reproducción directa</h3><p data-i18n="f2D">Abre cualquier vídeo en VLC, MPV o tu visor nativo.</p></div>
+      <div class="card"><h3 data-i18n="f3T">💾 Respaldo en .zip</h3><p data-i18n="f3D">Exporta o restaura tu colección entre distintos equipos.</p></div>
     </section>
-
     <section id="pricing">
-      <h2 style="text-align:center;font-size:1.8rem;margin-bottom:8px;">Pago único, sin cuotas</h2>
-      <p style="text-align:center;color:var(--muted);">Pruébalo sin coste y amplía cuando quieras.</p>
+      <h2 style="text-align:center;font-size:1.8rem;margin-bottom:8px;" data-i18n="prT">Pago único, sin cuotas</h2>
       <div class="pricing">
         <div class="price-card">
           <div>
-            <h3>Edición Gratuita</h3>
-            <div class="price">0 € <span>sin límite de tiempo</span></div>
+            <h3 data-i18n="freeT">Edición Gratuita</h3>
+            <div class="price">0 € <span data-i18n="freeS">sin límite</span></div>
             <ul class="feats">
-              <li>✅ Hasta 5 títulos guardados</li>
-              <li>✅ Carátulas y metadatos automáticos</li>
-              <li>✅ Interfaz en ES, EN, PT, FR e IT</li>
-              <li>✅ Instaladores para Linux, Windows y Mac</li>
+              <li data-i18n="fr1">✅ Hasta 5 títulos guardados</li>
+              <li data-i18n="fr2">✅ Carátulas y fichas automáticas</li>
+              <li data-i18n="fr3">✅ Idiomas: EN, ES, FR, IT y PT</li>
+              <li data-i18n="fr4">✅ Linux, Windows y macOS</li>
             </ul>
           </div>
-          <a href="#download" class="btn btn-secondary" style="justify-content:center;">Ir a descargas</a>
+          <a href="#download" class="btn btn-secondary" style="justify-content:center;" data-i18n="frB">Ir a descargas</a>
         </div>
         <div class="price-card pro">
           <div>
-            <h3>Edición Pro ✨</h3>
-            <div class="price">2,99 € <span>pago único • 1 equipo</span></div>
+            <h3 data-i18n="proT">Edición Pro ✨</h3>
+            <div class="price">2,99 € <span data-i18n="proS">pago único • 1 equipo</span></div>
             <ul class="feats">
-              <li>✅ <strong>Títulos ilimitados</strong> en tu colección</li>
-              <li>✅ <strong>Exportar e importar (.zip)</strong></li>
-              <li>✅ <strong>Reproductor favorito</strong> por defecto</li>
-              <li>✅ <strong>Licencia portable</strong> entre dispositivos</li>
+              <li data-i18n="pr1">✅ Títulos ilimitados en tu colección</li>
+              <li data-i18n="pr2">✅ Exportar e importar (.zip)</li>
+              <li data-i18n="pr3">✅ Reproductor favorito por defecto</li>
+              <li data-i18n="pr4">✅ Licencia portable entre equipos</li>
             </ul>
           </div>
-          <a href="https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H" target="_blank" class="btn btn-primary" style="justify-content:center;">Obtener clave Pro — 2,99 €</a>
+          <a id="pro-btn" href="#" target="_blank" class="btn btn-primary" style="justify-content:center;" data-i18n="proB">Obtener clave Pro — 2,99 €</a>
         </div>
       </div>
     </section>
     <section id="download" class="card" style="margin-bottom:64px;">
-      <h2 style="text-align:center;margin-bottom:8px;">Descargas oficiales (v1.0.0)</h2>
-      <p style="text-align:center;color:var(--muted);">Elige el instalador nativo para tu equipo:</p>
-      <div class="dl-grid">
-        <div id="box-rpm" class="dl-box">
-          <h4>🐧 Fedora / RHEL / SUSE <span class="badge">.rpm</span></h4>
-          <a href="https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/torrencicos-1.0.0.x86_64.rpm" class="btn btn-secondary">Descargar .rpm (93 MB)</a>
-          <code>sudo dnf install ./torrencicos-1.0.0.x86_64.rpm</code>
-        </div>
-        <div id="box-deb" class="dl-box">
-          <h4>🐧 Ubuntu / Debian / Mint <span class="badge">.deb</span></h4>
-          <a href="https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/torrencicos_1.0.0_amd64.deb" class="btn btn-secondary">Descargar .deb (105 MB)</a>
-          <code>sudo apt install ./torrencicos_1.0.0_amd64.deb</code>
-        </div>
-        <div id="box-appimage" class="dl-box">
-          <h4>🐧 Linux Universal <span class="badge">.AppImage</span></h4>
-          <a href="https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos-1.0.0.AppImage" class="btn btn-secondary">Descargar .AppImage (133 MB)</a>
-          <code>chmod +x Torrencicos-1.0.0.AppImage</code>
-        </div>
-        <div id="box-win" class="dl-box">
-          <h4>🪟 Windows 10 / 11 <span class="badge">.exe</span></h4>
-          <a href="https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos.Setup.1.0.0.exe" class="btn btn-secondary">Descargar Setup .exe (123 MB)</a>
-          <code>Instalador estándar de 64 bits</code>
-        </div>
-        <div id="box-mac" class="dl-box">
-          <h4>🍎 macOS <span class="badge">.zip</span></h4>
-          <a href="https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos-1.0.0-mac.zip" class="btn btn-secondary">Descargar para Mac .zip (124 MB)</a>
-          <code>Descomprimir y mover a Aplicaciones</code>
-        </div>
+      <h2 style="text-align:center;margin-bottom:8px;" data-i18n="dlT">Descargas oficiales (v1.0.0)</h2>
+      <div class="dl-grid" id="dlGrid"></div>
+      <div class="first-run">
+        <p data-i18n="winTip"><strong>Windows (SmartScreen):</strong> Pulsa <em>Más información</em> y después <em>Ejecutar de todas formas</em>.</p>
+        <p data-i18n="macTip"><strong>macOS (Gatekeeper):</strong> Haz clic derecho sobre la app y elige <em>Abrir</em> la primera vez.</p>
       </div>
     </section>
-
     <footer>
-      <p>© 2026 SampedroDev — Torrencicos Desktop Media Organizer.</p>
-      <p style="margin-top:6px;">Pagos y licencias gestionados por <a href="https://polar.sh" target="_blank">Polar.sh</a> (Merchant of Record).</p>
+      <p>© 2026 SampedroDev — <a href="mailto:sampedrodev@gmail.com">Soporte</a></p>
+      <p style="margin-top:6px;"><span data-i18n="payBy">Pagos gestionados por</span> <a href="https://polar.sh" target="_blank">Polar.sh</a></p>
     </footer>
   </div>
   <script>
-    (function () {
+    const BASE = "https://github.com";
+    const POLAR = "https://polar.sh";
+    const FILES = [
+      { id: "rpm", title: "🐧 Fedora / RHEL / SUSE", ext: ".rpm", file: "torrencicos-1.0.0.x86_64.rpm", mb: "93 MB", cmd: "sudo dnf install ./torrencicos-1.0.0.x86_64.rpm" },
+      { id: "deb", title: "🐧 Ubuntu / Debian / Mint", ext: ".deb", file: "torrencicos_1.0.0_amd64.deb", mb: "105 MB", cmd: "sudo apt install ./torrencicos_1.0.0_amd64.deb" },
+      { id: "app", title: "🐧 Linux Universal", ext: ".AppImage", file: "Torrencicos-1.0.0.AppImage", mb: "133 MB", cmd: "chmod +x Torrencicos-1.0.0.AppImage" },
+      { id: "win", title: "🪟 Windows 10 / 11", ext: ".exe", file: "Torrencicos.Setup.1.0.0.exe", mb: "123 MB", cmd: "64-bit Installer" },
+      { id: "mac", title: "🍎 macOS", ext: ".zip", file: "Torrencicos-1.0.0-mac.zip", mb: "124 MB", cmd: "Unzip & move to Applications" }
+    ];
+    let lang = (navigator.language || "").startsWith("es") ? "es" : "en";
+    const T = {
+      en: { navFeat: "Features", navPro: "Pro", navDl: "Downloads", heroTitle: "Your local video library, <span>always ready</span>", heroSub: "Catalog your videos, fetch posters instantly and play them in VLC or MPV.", heroPro: "✨ Pro License — €2.99", f1T: "🗂️ Fast organization", f1D: "Filter by year, genre or status with automatic posters.", f2T: "🎥 Direct playback", f2D: "Open any video in VLC, MPV or your native player.", f3T: "💾 .zip backup", f3D: "Export or restore your collection across devices.", prT: "One-time payment, no subscriptions", freeT: "Free Edition", freeS: "forever", fr1: "✅ Up to 5 saved titles", fr2: "✅ Automatic posters & metadata", fr3: "✅ Languages: EN, ES, FR, IT & PT", fr4: "✅ Linux, Windows & macOS", frB: "Go to downloads", proT: "Pro Edition ✨", proS: "one-time • 1 device", pr1: "✅ Unlimited titles in your library", pr2: "✅ Export & import (.zip)", pr3: "✅ Default favorite player", pr4: "✅ Portable license across devices", proB: "Get Pro Key — €2.99", dlT: "Official Downloads (v1.0.0)", winTip: "<strong>Windows (SmartScreen):</strong> Click <em>More info</em> then <em>Run anyway</em>.", macTip: "<strong>macOS (Gatekeeper):</strong> Right-click the app and choose <em>Open</em> on first launch.", payBy: "Payments handled by", dlWord: "Download" }
+    };
+    const ES = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] = el.innerHTML);
+
+    function render() {
+      document.documentElement.lang = lang;
+      document.getElementById("langBtn").textContent = lang === "es" ? "EN" : "ES";
+      document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = lang === "es" ? ES[el.dataset.i18n] : T.en[el.dataset.i18n]);
+      const dlWord = lang === "es" ? "Descargar" : "Download";
+      document.getElementById("dlGrid").innerHTML = FILES.map(f => `<div id="box-${f.id}" class="dl-box"><h4>${f.title} <span class="badge">${f.ext}</span></h4><a href="${BASE}${f.file}" class="btn btn-secondary">${dlWord} ${f.ext} (${f.mb})</a><code>${f.cmd}</code></div>`).join("");
       const ua = navigator.userAgent || "";
-      const pill = document.getElementById("os-detect");
-      const heroBtn = document.getElementById("hero-dl");
-      const base = "https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/";
-      const polarUrl = "https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H";
-      document.querySelectorAll('a[href="https://polar.sh"]').forEach(a => { if (a.classList.contains("btn")) a.href = polarUrl; });
-
-      let label = "Multiplataforma (Linux, Windows y macOS)";
-      let btnText = "⬇️ Descargar para tu sistema";
-      let href = "#download";
-      let boxId = "";
-
-      if (/Win/i.test(ua)) {
-        label = "Sistema detectado: Windows (64-bit)";
-        btnText = "🪟 Descargar para Windows (.exe)";
-        href = base + "Torrencicos.Setup.1.0.0.exe";
-        boxId = "box-win";
-      } else if (/Mac/i.test(ua)) {
-        label = "Sistema detectado: macOS";
-        btnText = "🍎 Descargar para macOS (.zip)";
-        href = base + "Torrencicos-1.0.0-mac.zip";
-        boxId = "box-mac";
-      } else if (/Fedora|Red Hat|CentOS|SUSE/i.test(ua)) {
-        label = "Sistema detectado: Linux (Fedora / RPM)";
-        btnText = "🐧 Descargar paquete .rpm (Fedora)";
-        href = base + "torrencicos-1.0.0.x86_64.rpm";
-        boxId = "box-rpm";
-      } else if (/Ubuntu|Debian|Mint|Pop!_OS/i.test(ua)) {
-        label = "Sistema detectado: Linux (Ubuntu / Debian)";
-        btnText = "🐧 Descargar paquete .deb";
-        href = base + "torrencicos_1.0.0_amd64.deb";
-        boxId = "box-deb";
-      } else if (/Linux/i.test(ua)) {
-        label = "Sistema detectado: Linux";
-        btnText = "🐧 Descargar para Linux (.rpm / .deb / .AppImage)";
-        boxId = "box-appimage";
-      }
-
-      pill.textContent = label;
-      heroBtn.textContent = btnText;
-      heroBtn.href = href;
-      if (boxId) {
-        const box = document.getElementById(boxId);
-        if (box) box.style.borderColor = "#22c55e";
-      }
-    })();
+      let m = { id: "", lbl: lang === "es" ? "Multiplataforma (Linux, Windows y macOS)" : "Cross-platform (Linux, Windows & macOS)", btn: lang === "es" ? "⬇️ Descargar para tu sistema" : "⬇️ Download for your OS", href: "#download" };
+      if (/Win/i.test(ua)) m = { id: "win", lbl: "Windows (64-bit)", btn: `🪟 ${dlWord} (.exe)`, href: BASE + "Torrencicos.Setup.1.0.0.exe" };
+      else if (/Mac/i.test(ua)) m = { id: "mac", lbl: "macOS", btn: `🍎 ${dlWord} (.zip)`, href: BASE + "Torrencicos-1.0.0-mac.zip" };
+      else if (/Fedora|Red Hat|CentOS|SUSE/i.test(ua)) m = { id: "rpm", lbl: "Linux (Fedora / RPM)", btn: `🐧 ${dlWord} (.rpm)`, href: BASE + "torrencicos-1.0.0.x86_64.rpm" };
+      else if (/Ubuntu|Debian|Mint|Pop!_OS/i.test(ua)) m = { id: "deb", lbl: "Linux (Ubuntu / Debian)", btn: `🐧 ${dlWord} (.deb)`, href: BASE + "torrencicos_1.0.0_amd64.deb" };
+      document.getElementById("os-detect").textContent = (lang === "es" ? "Sistema detectado: " : "Detected OS: ") + m.lbl;
+      const heroDl = document.getElementById("hero-dl");
+      heroDl.textContent = m.btn; heroDl.href = m.href;
+      if (m.id) document.getElementById("box-" + m.id).style.borderColor = "#22c55e";
+    }
+    document.getElementById("hero-pro").href = POLAR;
+    document.getElementById("pro-btn").href = POLAR;
+    document.getElementById("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; render(); };
+    render();
   </script>
 </body>
 </html>
