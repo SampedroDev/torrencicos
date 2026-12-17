@@ -2,7 +2,7 @@
   <img src="icon.png" alt="Logo" width="96" height="96" />
   <h1>Torrencicos</h1>
   <p><strong>Your local video library, always ready.</strong></p>
-  <p><a href="https://github.io">Official Website</a> • <a href="https://github.com/SampedroDev/torrencicos/releases/tag/v1.0.0">Release v1.0.0</a> • <a href="https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H">Pro License (€3.49)</a></p>
+  <p><a href="https://sampedrodev.github.io/torrencicos">Official Website</a> • <a href="https://github.com/SampedroDev/torrencicos/releases/tag/v1.0.0">Release v1.0.0</a> • <a href="https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H">Pro License (€3.49)</a></p>
 </div>
 
 <img src="screenshot.png" alt="Screenshot" width="100%" />
