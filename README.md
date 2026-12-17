@@ -19,4 +19,4 @@
 
 - Unlimited catalog titles, `.zip` library backups, default external player, and portable device license.
 - **[Get Torrencicos Pro (€3.49)](https://buy.polar.sh/polar_cl_QPoK0HH8ICxLiigMnfHbd2U14Ma5g7BRsjVvn4GWq9H)**
-- Support: [sampedrodev@gmail.com](mailto:sampedrodev@gmail.com)
+- Support: [support@sampedro.dev](mailto:support@sampedro.dev)
