@@ -40,11 +40,11 @@ Visit the **[Official Website](https://github.io)** (with automatic OS detection
 
 | Platform | Package / Format | Direct Link |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | Installer (`.exe`) | [Torrencicos.Setup.1.0.0.exe](https://github.com) |
-| **macOS** | Universal Archive (`.zip`) | [Torrencicos-1.0.0-mac.zip](https://github.com) |
-| **Linux (Fedora / RHEL)** | RPM Package (`.rpm`) | [torrencicos-1.0.0.x86_64.rpm](https://github.com) |
-| **Linux (Ubuntu / Debian)** | DEB Package (`.deb`) | [torrencicos_1.0.0_amd64.deb](https://github.com) |
-| **Linux (Universal)** | Portable AppImage | [Torrencicos-1.0.0.AppImage](https://github.com) |
+| **Windows (64-bit)** | Installer (`.exe`) | [Torrencicos.Setup.1.0.0.exe](https://github.comTorrencicos.Setup.1.0.0.exe) |
+| **macOS** | Universal Archive (`.zip`) | [Torrencicos-1.0.0-mac.zip](https://github.comTorrencicos-1.0.0-mac.zip) |
+| **Linux (Fedora / RHEL)** | RPM Package (`.rpm`) | [torrencicos-1.0.0.x86_64.rpm](https://github.comtorrencicos-1.0.0.x86_64.rpm) |
+| **Linux (Ubuntu / Debian)** | DEB Package (`.deb`) | [torrencicos_1.0.0_amd64.deb](https://github.comtorrencicos_1.0.0_amd64.deb) |
+| **Linux (Universal)** | Portable AppImage | [Torrencicos-1.0.0.AppImage](https://github.comTorrencicos-1.0.0.AppImage) |
 
 > **First-run security notices:**
 > - **Windows (SmartScreen):** Click *More info* → *Run anyway*.
