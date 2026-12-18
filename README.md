@@ -9,11 +9,11 @@
 
 ## Official Downloads (v1.0.0)
 
-- **Windows (64-bit):** [Torrencicos.Setup.1.0.0.exe](https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos.Setup.1.0.0.exe)
-- **macOS:** [Torrencicos-1.0.0-mac.zip](https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos-1.0.0-mac.zip)
-- **Linux (Fedora / RPM):** [torrencicos-1.0.0.x86_64.rpm](https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/torrencicos-1.0.0.x86_64.rpm)
-- **Linux (Ubuntu / DEB):** [torrencicos_1.0.0_amd64.deb](https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/torrencicos_1.0.0_amd64.deb)
-- **Linux (AppImage):** [Torrencicos-1.0.0.AppImage](https://github.com/SampedroDev/torrencicos/releases/download/v1.0.0/Torrencicos-1.0.0.AppImage)
+- **Windows (64-bit):** [Torrencicos.Setup.1.0.0.exe](https://github.com/SampedroDev/torrencicos/releases/download/v.1.0.0/Torrencicos.Setup.1.0.0.exe)
+- **macOS:** [Torrencicos-1.0.0-mac.zip](https://github.com/SampedroDev/torrencicos/releases/download/v.1.0.0/Torrencicos-1.0.0-mac.zip)
+- **Linux (Fedora / RPM):** [torrencicos-1.0.0.x86_64.rpm](https://github.com/SampedroDev/torrencicos/releases/download/v.1.0.0/torrencicos-1.0.0.x86_64.rpm)
+- **Linux (Ubuntu / DEB):** [torrencicos_1.0.0_amd64.deb](https://github.com/SampedroDev/torrencicos/releases/download/v.1.0.0/torrencicos_1.0.0_amd64.deb)
+- **Linux (AppImage):** [Torrencicos-1.0.0.AppImage](https://github.com/SampedroDev/torrencicos/releases/download/v.1.0.0/Torrencicos-1.0.0.AppImage)
 
 ## Pro Edition (€3.49 one-time, VAT included)
 
