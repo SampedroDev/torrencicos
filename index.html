@@ -81,6 +81,24 @@
     .shot-caption { font-size: 0.82rem; color: var(--muted); }
     .preview-wrap img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 
+    
+    /* Before vs After */
+    .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 24px 0 64px; }
+    .ba-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ba-card.after { border-color: rgba(34,197,94,0.45); box-shadow: 0 0 32px rgba(34,197,94,0.08); }
+    .ba-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; width: fit-content; }
+    .ba-badge.before { background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+    .ba-badge.after { background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .file-list { background: #0a0a12; border: 1px solid #1e1e30; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #94a3b8; }
+    .file-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.02); }
+    .clean-list { background: #0a0a12; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .clean-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #131320; border: 1px solid #25253a; }
+    .clean-info { min-width: 0; }
+    .clean-title { font-size: 0.88rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .clean-meta { font-size: 0.75rem; color: #94a3b8; }
+    .clean-pill { font-size: 0.74rem; font-weight: 700; color: #4ade80; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .ba-foot { margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+
     /* How it works */
     .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 8px; }
     .section-sub { text-align: center; color: var(--muted); font-size: 0.98rem; max-width: 620px; margin: 0 auto 30px; }
@@ -165,6 +183,54 @@
             <span id="shotCaption" class="shot-caption">Vista general con carátulas, filtros por género/estado y favoritos</span>
           </div>
           <img id="shotImg" src="screenshot.png?v=3" alt="Torrencicos UI" onclick="openLightbox(this.src)">
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="section-title" data-i18n="baT">Del caos de archivos a tu videoteca</h2>
+      <p class="section-sub" data-i18n="baSub">Olvídate de carpetas llenas de archivos .torrent con nombres imposibles de entender.</p>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div>
+            <span class="ba-badge before" data-i18n="baBeforeBadge">😩 Antes · Carpeta de Descargas</span>
+            <div class="file-list">
+              <div class="file-row">📄 Sintel.2010.1080p.x264.AAC-BLENDER.torrent</div>
+              <div class="file-row">📄 Big_Buck_Bunny_4K_60fps_H265_RIP.torrent</div>
+              <div class="file-row">📄 Pioneer.One.S01E01-E06.COMPLETE.720p.torrent</div>
+              <div class="file-row">📄 Night.of.the.Living.Dead.1968.REMASTER.torrent</div>
+            </div>
+          </div>
+          <p class="ba-foot" data-i18n="baBeforeFoot">Nombres ilegibles, sin carátulas, sin sinopsis y sin saber si aún tiene seeders activos.</p>
+        </div>
+        <div class="ba-card after">
+          <div>
+            <span class="ba-badge after" data-i18n="baAfterBadge">✨ Después · Con Torrencicos</span>
+            <div class="clean-list">
+              <div class="clean-row">
+                <div class="clean-info">
+                  <div class="clean-title">🎬 Sintel (2010)</div>
+                  <div class="clean-meta">Animación · Fantasía · Póster y sinopsis</div>
+                </div>
+                <span class="clean-pill">🟢 38 seeders</span>
+              </div>
+              <div class="clean-row">
+                <div class="clean-info">
+                  <div class="clean-title">📺 Pioneer One · T1 (6 caps)</div>
+                  <div class="clean-meta">Ciencia ficción · Capítulos organizados</div>
+                </div>
+                <span class="clean-pill">▶ Ver</span>
+              </div>
+              <div class="clean-row">
+                <div class="clean-info">
+                  <div class="clean-title">🎬 Night of the Living Dead (1968)</div>
+                  <div class="clean-meta">Terror · Clásico · Reproducción directa</div>
+                </div>
+                <span class="clean-pill">🟢 54 seeders</span>
+              </div>
+            </div>
+          </div>
+          <p class="ba-foot" data-i18n="baAfterFoot">Carátulas automáticas, estado de seeders en vivo y reproducción en VLC/MPV con 1 clic.</p>
         </div>
       </div>
     </section>
@@ -289,6 +355,7 @@
 
     const T = {
       en: {
+        baT: "From file chaos to your personal cinema", baSub: "Forget folders cluttered with .torrent files and unreadable release names.", baBeforeBadge: "😩 Before · Downloads Folder", baBeforeFoot: "Cryptic filenames, no posters, no synopsis and no idea if seeders are still alive.", baAfterBadge: "✨ After · With Torrencicos", baAfterFoot: "Automatic posters, live seeder status and 1-click playback in VLC or MPV.", 
         navHow: "How it works", navPro: "Pro", navFaq: "FAQ", navDl: "Downloads",
         heroTitle: "Your local video library, <span>always ready</span>",
         heroSub: "Catalog your magnet links and .torrent files, fetch posters & metadata instantly, check live seeders and play directly in VLC, MPV or your favorite player.",
@@ -320,6 +387,7 @@
         payBy: "Payments handled by", dlWord: "Download", osDet: "Detected OS: ", osMulti: "Cross-platform (Linux, Windows & macOS)", osBtn: "⬇️ Download for your OS"
       },
       fr: {
+        baT: "Du chaos des fichiers à votre vidéothèque", baSub: "Oubliez les dossiers remplis de fichiers .torrent aux noms illisibles.", baBeforeBadge: "😩 Avant · Dossier Téléchargements", baBeforeFoot: "Noms cryptiques, pas d'affiches, pas de synopsis et impossible de savoir s'il reste des seeders.", baAfterBadge: "✨ Après · Avec Torrencicos", baAfterFoot: "Affiches automatiques, seeders en direct et lecture en 1 clic dans VLC ou MPV.", 
         navHow: "Fonctionnement", navPro: "Pro", navFaq: "FAQ", navDl: "Télécharger",
         heroTitle: "Votre vidéothèque locale, <span>toujours prête</span>",
         heroSub: "Cataloguez vos liens magnet et fichiers .torrent, récupérez les affiches, vérifiez les seeders en direct et lisez dans VLC ou MPV.",
@@ -351,6 +419,7 @@
         payBy: "Paiements gérés par", dlWord: "Télécharger", osDet: "Système détecté : ", osMulti: "Multiplateforme (Linux, Windows et macOS)", osBtn: "⬇️ Télécharger pour votre système"
       },
       it: {
+        baT: "Dal caos dei file alla tua videoteca", baSub: "Dimentica cartelle piene di file .torrent con nomi impossibili da leggere.", baBeforeBadge: "😩 Prima · Cartella Download", baBeforeFoot: "Nomi criptici, nessuna locandina, nessuna trama e nessun dato sui seeder attivi.", baAfterBadge: "✨ Dopo · Con Torrencicos", baAfterFoot: "Locandine automatiche, seeder in tempo reale e riproduzione in 1 clic su VLC o MPV.", 
         navHow: "Come funziona", navPro: "Pro", navFaq: "FAQ", navDl: "Download",
         heroTitle: "La tua videoteca locale, <span>sempre pronta</span>",
         heroSub: "Cataloga link magnet e file .torrent, scarica locandine al volo, controlla i seeder in tempo reale e guarda in VLC o MPV.",
@@ -382,6 +451,7 @@
         payBy: "Pagamenti gestiti da", dlWord: "Scarica", osDet: "Sistema rilevato: ", osMulti: "Multipiattaforma (Linux, Windows e macOS)", osBtn: "⬇️ Scarica per il tuo sistema"
       },
       pt: {
+        baT: "Do caos de ficheiros à tua videoteca", baSub: "Esquece pastas cheias de ficheiros .torrent com nomes ilegíveis.", baBeforeBadge: "😩 Antes · Pasta Transferências", baBeforeFoot: "Nomes crípticos, sem capas, sem sinopse e sem saber se ainda há seeders ativos.", baAfterBadge: "✨ Depois · Com Torrencicos", baAfterFoot: "Capas automáticas, seeders ao vivo e reprodução com 1 clique no VLC ou MPV.", 
         navHow: "Como funciona", navPro: "Pro", navFaq: "FAQ", navDl: "Transferências",
         heroTitle: "A tua videoteca local, <span>sempre pronta</span>",
         heroSub: "Cataloga links magnet e ficheiros .torrent, obtém capas na hora, vê seeders ao vivo e reproduz no VLC, MPV ou leitor favorito.",
